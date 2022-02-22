@@ -172,4 +172,4 @@ text_str = '''
 
 tr4sh = TextRank4Sentences()
 tr4sh.analyze(text_str)
-pprint(tr4sh.get_top_sentences(5))
+print(list(tr4sh.get_top_sentences(5).keys())[0])
