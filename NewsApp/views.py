@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from newsapi import NewsApiClient
-
+from NewsApp.scrapper import text_Scrapper
+from NewsApp.summary import summarize_text
 
 def index(request):
     newsapi = NewsApiClient(api_key="b0f75ce660c0466a9a98c2478f8abb62")
@@ -14,10 +15,15 @@ def index(request):
     img = []
     ur = []
 
-    for i in range(len(articles)):
+    for i in range(10):
         myarticles = articles[i]
         news.append(myarticles['title'])
-        desc.append(myarticles['description'])
+        #desc.append(myarticles['description'])
+        print(myarticles['url'])
+        text = text_Scrapper(myarticles['url'])
+        print(text)
+        print("Summary",summarize_text(text))
+        desc.append(summarize_text(text))
         img.append(myarticles['urlToImage'])
         ur.append(myarticles['url'])
 

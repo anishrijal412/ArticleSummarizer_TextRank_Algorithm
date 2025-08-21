@@ -1,9 +1,6 @@
 import re
-from pprint import pprint
-
 import numpy as np
 from nltk import sent_tokenize, word_tokenize
-
 from nltk.cluster.util import cosine_distance
 
 MULTIPLE_WHITESPACE_PATTERN = re.compile(r"\s+", re.UNICODE)
@@ -164,12 +161,11 @@ class TextRank4Sentences():
         #print(self.pr_vector)
 
 
-text_str = '''
-    Those Who Are Resilient Stay In The Game Longer
-    “On the mountains of truth you can never climb in vain: either you will reach a point higher up today, or you will be training your powers so that you will be able to climb higher tomorrow.” — Friedrich Nietzsche
-    Challenges and setbacks are not meant to defeat you, but promote you. However, I realise after many years of defeats, it can crush your spirit and it is easier to give up than risk further setbacks and disappointments. Have you experienced this before? To be honest, I don’t have the answers. I can’t tell you what the right course of action is; only you will know. However, it’s important not to be discouraged by failure when pursuing a goal or a dream, since failure itself means different things to different people. To a person with a Fixed Mindset failure is a blow to their self-esteem, yet to a person with a Growth Mindset, it’s an opportunity to improve and find new ways to overcome their obstacles. Same failure, yet different responses. Who is right and who is wrong? Neither. Each person has a different mindset that decides their outcome. Those who are resilient stay in the game longer and draw on their inner means to succeed.
-    '''
 
-tr4sh = TextRank4Sentences()
-tr4sh.analyze(text_str)
-print(list(tr4sh.get_top_sentences(5).keys())[0])
+def summarize_text(text):
+     tr4sh = TextRank4Sentences()
+     tr4sh.analyze(text)
+     sen = list(tr4sh.get_top_sentences(5).keys())
+     summ = ' '.join(sen)
+     print(summ)
+     return summ

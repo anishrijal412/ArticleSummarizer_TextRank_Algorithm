@@ -1,16 +1,20 @@
 import requests
 
-url = "https://extract-news.p.rapidapi.com/v0/article"
+def text_Scrapper(article_url):
 
-querystring = {"url":"https://www.engadget.com/facebook-is-pushing-reels-into-nearly-every-part-of-its-app-170028977.html"}
+      url = "https://extract-news.p.rapidapi.com/v0/article"
 
-headers = {
-    'x-rapidapi-host': "extract-news.p.rapidapi.com",
-    'x-rapidapi-key': "ac78535502msh79f584e82d263b8p1144dfjsnefde4afec2eb"
-    }
+      querystring = {"url":article_url}
 
-response = requests.request("GET", url, headers=headers, params=querystring)
-ar = response.json()
-open = ar['article']
-text = (open['text'])
-print(text)
+      headers = {
+            'x-rapidapi-host': "extract-news.p.rapidapi.com",
+            'x-rapidapi-key': "f28eae25e3mshd6ca736c46a36b3p169620jsn35a4af3e9d17"
+             }
+            #  f28eae25e3mshd6ca736c46a36b3p169620jsn35a4af3e9d17
+            #  ac78535502msh79f584e82d263b8p1144dfjsnefde4afec2eb
+      response = requests.request("GET", url, headers=headers, params=querystring)
+      ar = response.json()
+      open = ar['article']
+      text = (open['text'])
+      print(text)
+      return text
